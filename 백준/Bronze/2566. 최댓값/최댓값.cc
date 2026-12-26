@@ -1,22 +1,31 @@
+#include <climits>
 #include <iostream>
 using namespace std;
 
-int main () {
-    int N = 9, M = 9;
-    int mx = 0, r = 0, c = 0;
-    int x = 0;
-    
-    for (int i = 0; i < N; i++) {
-        for (int j = 0; j < M; j++) {
-            cin >> x;
-            if (x > mx) {
-                mx = x;
-                r = i;
-                c = j;
+constexpr int ROWS = 9;
+constexpr int COLS = 9;
+
+struct Cell {
+    int value = INT_MIN;
+    int row = 0;
+    int col = 0;
+};
+
+Cell readMaxCell() {
+    Cell best;
+    for (int row = 1; row <= ROWS; row++) {
+        for (int col = 1; col <= COLS; col++) {
+            int value;
+            cin >> value;
+            if (value > best.value) {
+                best = {value, row, col};
             }
         }
     }
-    
-    cout << mx << endl;
-    cout << r + 1 << " " << c + 1 << endl;
+    return best;
+}
+
+int main() {
+    Cell best = readMaxCell();
+    cout << best.value << '\n' << best.row << ' ' << best.col << '\n';
 }
