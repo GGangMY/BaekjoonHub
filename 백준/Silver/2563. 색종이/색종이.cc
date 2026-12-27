@@ -1,30 +1,42 @@
 #include <iostream>
+#include <vector>
 using namespace std;
 
-constexpr int CANVAS_SIZE = 100;
-constexpr int PAPER_SIZE = 10;
+constexpr int ROWS = 100;
+constexpr int COLS = 100;
+constexpr int SQUARE_SIZE = 10;
 
 int main () {
-    int paperCount;
-    cin >> paperCount;
+    int N;
+    cin >> N;
     
-    bool canvas[CANVAS_SIZE][CANVAS_SIZE] = {};
-    int coveredArea = 0;
+    vector<pair<int, int>> points(N);
     
-    for (int i = 0; i < paperCount; i++) {
-        int x, y;
-        cin >> x >> y;
-        
-        for (int r = x; r < x + PAPER_SIZE; r++) {
-            for (int c = y; c < y + PAPER_SIZE; c++) {
-                if (!canvas[r][c]) {
-                    canvas[r][c] = true;
-                    coveredArea++;
-                }
+    for (int i = 0; i < N; i++) {
+        cin >> points[i].first >> points[i].second;
+    }
+    
+    bool paper[ROWS][COLS] = {};
+    
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < SQUARE_SIZE; j++) {
+            for (int k = 0; k < SQUARE_SIZE; k++) {
+                paper[points[i].first + j][points[i].second + k] = true;
             }
         }
     }
     
-    cout << coveredArea << '\n';
+    int count = 0;
+    
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            if(paper[i][j]) {
+                count++;
+            }
+        }
+    }
+    
+    cout << count << endl;
+    
     return 0;
 }
