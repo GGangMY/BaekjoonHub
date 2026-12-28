@@ -1,7 +1,9 @@
 #include <iostream>
+#include <iomanip>
 using namespace std;
+
 int main() {
-    int A, B;
-    cin >> A >> B;
-    printf("%.20f", (double)A/B);
+    double a, b;
+    cin >> a >> b;
+    cout << fixed << setprecision(10) << a / b << endl;
 }
